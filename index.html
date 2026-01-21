@@ -392,14 +392,31 @@
             const button = document.getElementById('downloadBtn');
             const langBtn = document.getElementById('langBtn');
             const printBtn = document.getElementById('printModeBtn');
+            const body = document.body;
+            
+            // Butonları gizle
             button.style.display = 'none';
             langBtn.style.display = 'none';
             printBtn.style.display = 'none';
+            
+            // Mevcut modu kaydet
+            const originalMode = printMode;
+            
+            // Siyah-beyaz moda geç
+            if (printMode === 'color') {
+                body.classList.add('bw-mode');
+            }
 
             setTimeout(() => {
                 window.print();
 
                 setTimeout(() => {
+                    // Orijinal moda geri dön
+                    if (originalMode === 'color') {
+                        body.classList.remove('bw-mode');
+                    }
+                    
+                    // Butonları tekrar göster
                     button.style.display = 'block';
                     langBtn.style.display = 'block';
                     printBtn.style.display = 'block';
