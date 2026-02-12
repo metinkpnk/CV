@@ -1,429 +1,186 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Metin KEPENEK - CV</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3730a3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #64748b;
+            font-weight: 500;
+            margin-bottom: 40px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            color: white;
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(30, 64, 175, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(220, 38, 38, 0.5);
+        }
+
+        .btn-github {
+            background: linear-gradient(135deg, #374151, #1f2937);
+            color: white;
+            box-shadow: 0 8px 25px rgba(55, 65, 81, 0.4);
+        }
+
+        .btn-github:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(55, 65, 81, 0.5);
+        }
+
+        .social-links {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 15px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #1e40af;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            .btn {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
-
 <body>
-    <!-- PDF İndirme ve Dil Değiştirme Butonları -->
-    <div class="pdf-download-btn">
-        <button onclick="downloadPDF()" id="downloadBtn">
-            📄 PDF İndir
-        </button>
-        <button onclick="toggleLanguage()" id="langBtn">
-            🌐 English
-        </button>
-        <button onclick="togglePrintMode()" id="printModeBtn">
-            🎨 Renkli
-        </button>
-    </div>
-
-    <div class="cv-container">
-        <!-- Sol Sidebar -->
-        <div class="sidebar">
-            <div class="profile-section">
-                <div class="profile-image">
-                    <img src="İmages/profil.png" alt="Metin KEPENEK">
-                </div>
-                <div class="contact-title">İletişim Bilgilerin</div>
-            </div>
-
-            <div class="contact-info">
-                <div class="contact-item">
-                    <span class="label">Telefon :</span>
-                    <span class="value">+90 534 069 20 40</span>
-                </div>
-                <div class="contact-item">
-                    <span class="label">E-Mail :</span>
-                    <span class="value">mtnkepenek@gmail.com</span>
-                </div>
-                <div class="contact-item">
-                    <span class="label">Adres :</span>
-                    <span class="value">Kahramanmaraş</span>
-                </div>
-                <div class="contact-item">
-                    <span class="label">GitHub :</span>
-                    <span class="value"></span><a href="https://github.com/metinkpnk">metinkpnk</a></span>
-                </div>
-                <div class="contact-item">
-                    <span class="label">Linkedin :</span>
-                    <span class="value"><a href="https://www.linkedin.com/in/metin-kepenek-ba768922a/">Metin
-                            KEPENEK</a></span>
-                </div>
-            </div>
-
-            <div class="section-title">Becerilerim</div>
-            <div class="skills-section">
-                <div class="skill-category">
-                    <h4>Programlama Dilleri</h4>
-                    <p>C# - MsSQL- HTML- CSS - Javascript</p>
-                </div>
-                <div class="skill-category">
-                    <h4>Framework'ler ve Araçlar</h4>
-                    <p>.NET, React, .NET Core, Entity Framework, Next.js</p>
-                </div>
-                <div class="skill-category">
-                    <h4>Takım çalışmasına yatkınlık</h4>
-                </div>
-                <div class="skill-category">
-                    <h4>Öğrenmeye açık</h4>
-                </div>
-                <div class="skill-category">
-                    <h4>Problem çözme becerisi</h4>
-                </div>              
-            </div>
-
-            <div class="section-title">Eğitim</div>
-            <div class="education-section">
-                <div class="education-item">
-                    <h4>Bilişim Sistemler ve Teknolojileri</h4>
-                    <p>Lisans / Mersin Üniversitesi -- 3.1/4 </p>
-                    <span class="date">2021 - 2025</span>
-                </div>
-            </div>
-
-            <div class="section-title">Yabancı Dil</div>
-            <div class="language-section">
-                <div class="language-item">
-                    <span class="label">Türkçe :</span>
-                    <span class="value">Ana Dili</span>
-                </div>
-                <div class="language-item">
-                    <span class="label">İngilizce :</span>
-                    <span class="value">Çalışma Yetkinliği</span>
-                </div>
-            </div>
-
-            <div class="section-title">Hobiler</div>
-            <div class="hobbies-section">
-                <p>Gym, Futbol, Yeni Teknolojileri Araştırmak</p>
-            </div>
+    <div class="container">
+        <h1>Metin KEPENEK</h1>
+        <h2>Yazılım Geliştirici</h2>
+        
+        <div class="buttons">
+            <a href="CV/Metin KEPENEK CV.pdf" class="btn btn-primary" download="Metin_KEPENEK_CV.pdf">
+                📄 CV'mi İndir (PDF)
+            </a>
+            
+            <a href="CV/Metin KEPENEK CV.pdf" class="btn btn-secondary" target="_blank">
+                👁️ CV'mi Görüntüle
+            </a>
+            
+            <a href="https://github.com/metinkpnk" class="btn btn-github" target="_blank">
+                🔗 GitHub Profilim
+            </a>
         </div>
 
-        <!-- Sağ İçerik Alanı -->
-        <div class="main-content">
-            <div class="header">
-                <h1>Metin KEPENEK</h1>
-                <h2>Yazılım Geliştirici</h2>
-                <div class="status-badge">Özgeçmiş</div>
-            </div>
-
-            <div class="summary-section">
-                <p>Ben Metin Kepenek, 23 yaşındayım. Mersin Üniversitesi Bilişim Sistemleri ve Teknolojileri bölümü yeni
-                    mezunuyum. Eğitim sürecimde C# ve MS SQL kullanarak masaüstü ERP uygulamaları geliştirdim. Yazılım
-                    alanındaki yetkinliğimi artırmak amacıyla HTML, CSS ve JavaScript teknolojileri üzerinde kendimi
-                    geliştirmeye devam ediyorum. Öğrenmeye açık, analitik düşünebilen ve kurumsal yazılım projelerinde
-                    aktif rol alarak kendimi geliştirebileceğim bir pozisyonda çalışma hedefindeyim. Takım çalışmasına
-                    yatkın ve problem çözme odaklı bir yazılım geliştiricisiyim.</p>
-            </div>
-
-            <div class="section-title-main">İş Deneyimim</div>
-
-            <div class="experience-item">
-                <div class="job-header">
-                    <h3>Software Developer</h3>
-                    <span class="date">2023-2024</span>
-                </div>
-                <div class="company">EFA Bilişim ve Yazılım</div>
-                <div class="location">Türkiye - Kahramanmaraş</div>
-                <p>ERP yazılımları kapsamında kurumsal iş süreçlerinin entegrasyonu ve veri yönetimi çalışmalarında
-                    görev aldım. Dijital belge ve arşiv yönetimi süreçlerinde bilgi güvenliği standartlarına uygun
-                    çözümler sundum. e-Fatura, e-Arşiv, e-İrsaliye ve e-Defter gibi e-Devlet uygulamalarının kullanım ve
-                    entegrasyon süreçlerine destek verdim. Müşteri ihtiyaçlarına yönelik özelleştirilmiş yazılım çözümleri
-                    geliştirdim ve mevcut sistemlerin performans optimizasyonunu gerçekleştirdim. Yazılım geliştirme 
-                    yaşam döngüsünün tüm aşamalarında deneyim kazandım.</p>
-            </div>
-            <div class="section-title-main">Github Projelerim</div>
-
-            <div class="project-item">
-                <h3>SQL Tabanlı Ticari Otomasyon</h3>
-                <p>
-                    İşletmelerin ticari süreçlerini dijital ortamda yönetebilmek amacıyla
-                    geliştirilmiş kapsamlı masaüstü otomasyon uygulamasıdır. Satış, müşteri (cari), 
-                    ürün ve faturalama işlemlerinin SQL tabanlı veritabanı üzerinden etkin 
-                    yönetilmesini sağlar. İşletmelerin günlük operasyonlarını kolaylaştırır ve
-                    iş süreçlerinin dijitalleşmesine katkı sağlar.
-                </p>
-                <p>
-                    <strong>Teknolojiler:</strong>
-                    C#, .NET Framework, MS SQL Server, Entity Framework, LINQ, Windows Forms
-                </p>
-            </div>
-
-            <div class="project-item">
-                <h3>Teknik Servis ERP Otomasyonu</h3>
-                <p>
-                    Teknik servis süreçlerini dijital ortamda yönetmek ve takip etmek amacıyla
-                    geliştirilmiş profesyonel masaüstü ERP otomasyon uygulamasıdır. Servis kayıtları, 
-                    müşteri takibi, arıza tespiti ve işlem süreçlerinin tek sistem üzerinden 
-                    koordineli yönetilmesini sağlar. Müşteri memnuniyeti ve operasyonel verimlilik
-                    odaklı çözümler sunar.
-                </p>
-                <p>
-                    <strong>Teknolojiler:</strong>
-                    C#, .NET Framework, MS SQL Server, Entity Framework, Stored Procedure, Crystal Reports
-                </p>
-            </div>
-
-            <div class="project-item">
-                <h3>Telefon Satış Uygulaması</h3>
-                <p>
-                    Telefon satış işletmeleri için geliştirilmiş modern ve kullanıcı dostu yönetim sistemidir.
-                    Envanter yönetimi, satış takibi, taksit yönetimi, müşteri ilişkileri ve gelir-gider analizi
-                    gibi temel işlevleri sunar. Peşin ve taksitli satış seçenekleri ile iş süreçlerini kolaylaştırır.
-                    Otomatik taksit takibi, bildirim sistemi ve müşteri geçmişi takibi özellikleri bulunur.
-                    Modern WPF arayüzü ile kullanıcı deneyimini optimize eder.
-                </p>
-                <p>
-                    <strong>Teknolojiler:</strong>
-                    C#, .NET Framework, SQLite, Entity Framework, WPF, MVVM Pattern
-                </p>
-            </div>
-
-            <p class="footer-note">Daha fazla için Github profilimi ziyaret edebilirsiniz: <strong><a
-                        href="https://github.com/metinkpnk">metinkpnk</a></strong></p>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/metin-kepenek-ba768922a/" target="_blank">LinkedIn</a>
+            <span>•</span>
+            <a href="mailto:mtnkepenek@gmail.com">E-Mail</a>
+            <span>•</span>
+            <a href="tel:+905340692040">Telefon</a>
         </div>
     </div>
-
-    <script>
-        let currentLang = 'tr';
-        let printMode = 'color'; // 'color' veya 'bw' (black-white)
-
-        const translations = {
-            tr: {
-                title: 'Metin KEPENEK - CV',
-                jobTitle: 'Yazılım Geliştirici',
-                statusBadge: 'Özgeçmiş',
-                contactTitle: 'İletişim Bilgilerin',
-                phone: 'Telefon :',
-                email: 'E-Mail :',
-                address: 'Adres :',
-                skillsTitle: 'Becerilerim',
-                programmingLangs: 'Programlama Dilleri',
-                programmingLangsText: 'C# - MsSQL- HTML- CSS - Javascript',
-                frameworks: 'Framework\'ler ve Araçlar',
-                frameworksText: '.NET, React, .NET Core, Entity Framework, Next.js',
-                teamwork: 'Takım çalışmasına yatkınlık',
-                openToLearn: 'Öğrenmeye açık',
-                problemSolving: 'Problem çözme becerisi',
-                educationTitle: 'Eğitim',
-                educationDegree: 'Bilişim Sistemler ve Teknolojileri',
-                educationInfo: 'Lisans / Mersin Üniversitesi -- 3.1/4',
-                educationDate: '2021 - 2025',
-                languageTitle: 'Yabancı Dil',
-                turkish: 'Türkçe :',
-                turkishLevel: 'Ana Dili',
-                english: 'İngilizce :',
-                englishLevel: 'Çalışma Yetkinliği',
-                hobbiesTitle: 'Hobiler',
-                hobbiesText: 'Gym, Futbol, Yeni Teknolojileri Araştırmak',
-                summary: 'Ben Metin Kepenek, 23 yaşındayım. Mersin Üniversitesi Bilişim Sistemleri ve Teknolojileri bölümü yeni mezunuyum. Eğitim sürecimde C# ve MS SQL kullanarak masaüstü ERP uygulamaları geliştirdim. Yazılım alanındaki yetkinliğimi artırmak amacıyla HTML, CSS ve JavaScript teknolojileri üzerinde kendimi geliştirmeye devam ediyorum. Öğrenmeye açık, analitik düşünebilen ve kurumsal yazılım projelerinde aktif rol alarak kendimi geliştirebileceğim bir pozisyonda çalışma hedefindeyim. Takım çalışmasına yatkın ve problem çözme odaklı bir yazılım geliştiricisiyim.',
-                experienceTitle: 'İş Deneyimim',
-                jobPosition: 'Software Developer',
-                jobDate: '2023-2024',
-                company: 'EFA Bilişim ve Yazılım',
-                location: 'Türkiye - Kahramanmaraş',
-                jobDesc: 'ERP yazılımları kapsamında kurumsal iş süreçlerinin entegrasyonu ve veri yönetimi çalışmalarında görev aldım. Dijital belge ve arşiv yönetimi süreçlerinde bilgi güvenliği standartlarına uygun çözümler sundum. e-Fatura, e-Arşiv, e-İrsaliye ve e-Defter gibi e-Devlet uygulamalarının kullanım ve entegrasyon süreçlerine destek verdim. Müşteri ihtiyaçlarına yönelik özelleştirilmiş yazılım çözümleri geliştirdim ve mevcut sistemlerin performans optimizasyonunu gerçekleştirdim. Yazılım geliştirme yaşam döngüsünün tüm aşamalarında deneyim kazandım.',
-                projectsTitle: 'Github Projelerim',
-                project1Title: 'SQL Tabanlı Ticari Otomasyon',
-                project1Desc: 'İşletmelerin ticari süreçlerini dijital ortamda yönetebilmek amacıyla geliştirilmiş masaüstü otomasyon uygulamasıdır. Satış, müşteri, ürün ve faturalama işlemlerinin SQL tabanlı veritabanı üzerinden yönetilmesini sağlar.',
-                project2Title: 'Teknik Servis ERP Otomasyonu',
-                project2Desc: 'Teknik servis süreçlerini dijital ortamda yönetmek ve takip etmek amacıyla geliştirilmiş masaüstü ERP otomasyon uygulamasıdır. Servis kayıtları, müşteri takibi ve işlem süreçlerinin tek sistem üzerinden yönetilmesini sağlar.',
-                project2Tech: 'C#, .NET Framework, MS SQL Server, Entity Framework',
-                project3Title: 'Telefon Satış Uygulaması',
-                project3Desc: 'Telefon satış işletmeleri için geliştirilmiş modern yönetim sistemidir. Envanter yönetimi, satış takibi, taksit yönetimi ve gelir-gider analizi sunar. Peşin ve taksitli satış seçenekleri ile iş süreçlerini kolaylaştırır.',
-                project3Tech: 'C#, .NET Framework, SQLite, Entity Framework',
-                techUsed: 'Teknolojiler:',
-                techStack: 'C#, .NET Framework, MS SQL Server, Entity Framework',
-                footerNote: 'Daha fazla için Github profilimi ziyaret edebilirsiniz:',
-                pdfBtn: '📄 PDF İndir',
-                langBtn: '🌐 English',
-                printModeBtn: '🎨 Renkli'
-            },
-            en: {
-                title: 'Metin KEPENEK - Resume',
-                jobTitle: 'Software Developer',
-                statusBadge: 'Resume',
-                contactTitle: 'Contact Information',
-                phone: 'Phone :',
-                email: 'E-Mail :',
-                address: 'Address :',
-                skillsTitle: 'Skills',
-                programmingLangs: 'Programming Languages',
-                programmingLangsText: 'C# - MsSQL- HTML- CSS - Javascript',
-                frameworks: 'Frameworks and Tools',
-                frameworksText: '.NET, React, .NET Core, Entity Framework, Next.js',
-                teamwork: 'Team Collaboration',
-                openToLearn: 'Open to Learning',
-                problemSolving: 'Problem Solving Skills',
-                educationTitle: 'Education',
-                educationDegree: 'Information Systems and Technologies',
-                educationInfo: 'Bachelor\'s Degree / Mersin University -- 3.1/4',
-                educationDate: '2021 - 2025',
-                languageTitle: 'Languages',
-                turkish: 'Turkish :',
-                turkishLevel: 'Native',
-                english: 'English :',
-                englishLevel: 'Professional Working Proficiency',
-                hobbiesTitle: 'Hobbies',
-                hobbiesText: 'Gym, Football, Researching New Technologies',
-                summary: 'I am Metin Kepenek, 23 years old. I recently graduated from Mersin University, Department of Information Systems and Technologies. I develop desktop ERP applications using C# and MS SQL. I continue to improve myself in HTML, CSS and JavaScript technologies. I aim to work in a position where I can develop myself by taking an active role in corporate software projects, being open to learning and analytical thinking.',
-                experienceTitle: 'Work Experience',
-                jobPosition: 'Software Developer',
-                jobDate: '2023-2024',
-                company: 'EFA Information Technology and Software',
-                location: 'Turkey - Kahramanmaraş',
-                jobDesc: 'I took part in the integration of corporate business processes and data management within the scope of ERP software. I provided solutions in accordance with information security standards in digital document and archive management processes. I supported the use and integration processes of e-Government applications such as e-Invoice, e-Archive, e-Waybill and e-Ledger.',
-                projectsTitle: 'Github Projects',
-                project1Title: 'SQL-Based Commercial Automation',
-                project1Desc: 'It is a desktop automation application developed to manage the commercial processes of businesses in a digital environment. It enables the management of sales, customer, product and invoicing transactions through an SQL-based database.',
-                project2Title: 'Technical Service ERP Automation',
-                project2Desc: 'It is a desktop ERP automation application developed to manage and track technical service processes in a digital environment. It enables the management of service records, customer tracking and transaction processes through a single system.',
-                project2Tech: 'C#, .NET Framework, MS SQL Server, Entity Framework',
-                project3Title: 'Phone Sales Application',
-                project3Desc: 'It is a modern management system developed for phone sales businesses. It offers essential functions such as inventory management, sales tracking, installment management and income-expense analysis. It facilitates business processes with cash and installment sales options.',
-                project3Tech: 'C#, .NET Framework, SQLite, Entity Framework',
-                techUsed: 'Technologies:',
-                techStack: 'C#, .NET Framework, MS SQL Server, Entity Framework',
-                footerNote: 'For more, you can visit my Github profile:',
-                pdfBtn: '📄 Download PDF',
-                langBtn: '🌐 Türkçe',
-                printModeBtn: '🎨 Colorful'
-            }
-        };
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'tr' ? 'en' : 'tr';
-            const t = translations[currentLang];
-
-            // Başlık
-            document.title = t.title;
-            document.querySelector('.header h1').textContent = 'Metin KEPENEK';
-            document.querySelector('.header h2').textContent = t.jobTitle;
-            document.querySelector('.status-badge').textContent = t.statusBadge;
-
-            // İletişim
-            document.querySelector('.contact-title').textContent = t.contactTitle;
-            document.querySelectorAll('.contact-item .label')[0].textContent = t.phone;
-            document.querySelectorAll('.contact-item .label')[1].textContent = t.email;
-            document.querySelectorAll('.contact-item .label')[2].textContent = t.address;
-
-            // Beceriler
-            document.querySelectorAll('.section-title')[0].textContent = t.skillsTitle;
-            document.querySelectorAll('.skill-category h4')[0].textContent = t.programmingLangs;
-            document.querySelectorAll('.skill-category p')[0].textContent = t.programmingLangsText;
-            document.querySelectorAll('.skill-category h4')[1].textContent = t.frameworks;
-            document.querySelectorAll('.skill-category p')[1].textContent = t.frameworksText;
-            document.querySelectorAll('.skill-category h4')[2].textContent = t.teamwork;
-            document.querySelectorAll('.skill-category h4')[3].textContent = t.openToLearn;
-            document.querySelectorAll('.skill-category h4')[4].textContent = t.problemSolving;
-
-            // Eğitim
-            document.querySelectorAll('.section-title')[1].textContent = t.educationTitle;
-            document.querySelector('.education-item h4').textContent = t.educationDegree;
-            document.querySelector('.education-item p').textContent = t.educationInfo;
-            document.querySelector('.education-item .date').textContent = t.educationDate;
-
-            // Dil
-            document.querySelectorAll('.section-title')[2].textContent = t.languageTitle;
-            document.querySelectorAll('.language-item .label')[0].textContent = t.turkish;
-            document.querySelectorAll('.language-item .value')[0].textContent = t.turkishLevel;
-            document.querySelectorAll('.language-item .label')[1].textContent = t.english;
-            document.querySelectorAll('.language-item .value')[1].textContent = t.englishLevel;
-
-            // Hobiler
-            document.querySelectorAll('.section-title')[3].textContent = t.hobbiesTitle;
-            document.querySelector('.hobbies-section p').textContent = t.hobbiesText;
-
-            // Özet
-            document.querySelector('.summary-section p').textContent = t.summary;
-
-            // İş Deneyimi
-            document.querySelector('.section-title-main').textContent = t.experienceTitle;
-            document.querySelector('.job-header h3').textContent = t.jobPosition;
-            document.querySelector('.job-header .date').textContent = t.jobDate;
-            document.querySelector('.company').textContent = t.company;
-            document.querySelector('.location').textContent = t.location;
-            document.querySelector('.experience-item p').textContent = t.jobDesc;
-
-            // Projeler
-            document.querySelectorAll('.section-title-main')[1].textContent = t.projectsTitle;
-            document.querySelectorAll('.project-item h3')[0].textContent = t.project1Title;
-            document.querySelectorAll('.project-item p')[0].textContent = t.project1Desc;
-            document.querySelectorAll('.project-item p')[1].innerHTML = '<strong>' + t.techUsed + '</strong> ' + t.techStack;
-            document.querySelectorAll('.project-item h3')[1].textContent = t.project2Title;
-            document.querySelectorAll('.project-item p')[2].textContent = t.project2Desc;
-            document.querySelectorAll('.project-item p')[3].innerHTML = '<strong>' + t.techUsed + '</strong> ' + t.project2Tech;
-            document.querySelectorAll('.project-item h3')[2].textContent = t.project3Title;
-            document.querySelectorAll('.project-item p')[4].textContent = t.project3Desc;
-            document.querySelectorAll('.project-item p')[5].innerHTML = '<strong>' + t.techUsed + '</strong> ' + t.project3Tech;
-
-            // Footer
-            document.querySelector('.footer-note').innerHTML = t.footerNote + ' <strong><a href="https://github.com/metinkpnk">metinkpnk</a></strong>';
-
-            // Butonlar
-            document.getElementById('downloadBtn').textContent = t.pdfBtn;
-            document.getElementById('langBtn').textContent = t.langBtn;
-            document.getElementById('printModeBtn').textContent = t.printModeBtn;
-        }
-
-        function togglePrintMode() {
-            printMode = printMode === 'color' ? 'bw' : 'color';
-            const btn = document.getElementById('printModeBtn');
-            const body = document.body;
-            
-            if (printMode === 'bw') {
-                body.classList.add('bw-mode');
-                btn.textContent = currentLang === 'tr' ? '⚫ S&B' : '⚫ B&W';
-            } else {
-                body.classList.remove('bw-mode');
-                btn.textContent = currentLang === 'tr' ? '🎨 Renkli' : '🎨 Colorful';
-            }
-        }
-
-        function downloadPDF() {
-            const button = document.getElementById('downloadBtn');
-            const langBtn = document.getElementById('langBtn');
-            const printBtn = document.getElementById('printModeBtn');
-            const body = document.body;
-            
-            // Butonları gizle
-            button.style.display = 'none';
-            langBtn.style.display = 'none';
-            printBtn.style.display = 'none';
-            
-            // Mevcut modu kaydet
-            const originalMode = printMode;
-            
-            // Siyah-beyaz moda geç
-            if (printMode === 'color') {
-                body.classList.add('bw-mode');
-            }
-
-            setTimeout(() => {
-                window.print();
-
-                setTimeout(() => {
-                    // Orijinal moda geri dön
-                    if (originalMode === 'color') {
-                        body.classList.remove('bw-mode');
-                    }
-                    
-                    // Butonları tekrar göster
-                    button.style.display = 'block';
-                    langBtn.style.display = 'block';
-                    printBtn.style.display = 'block';
-                }, 1000);
-            }, 100);
-        }
-    </script>
 </body>
-
 </html>
